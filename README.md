@@ -1,158 +1,157 @@
-# Aprendizaje con IA — Sistema reproducible de estudio autodidacta
+# AI Learning — Reproducible Self-Directed Study System
 
-Repositorio de **skills, motores visuales y protocolos pedagógicos** para convertir a un agente de IA en un tutor autodidacta estricto, riguroso y reproducible integrado con **Obsidian**.
+A repository of **AI agent skills, visual engines, and pedagogical protocols** designed to turn an AI agent into a strict, rigorous, self-directed tutor integrated with **Obsidian**.
 
-El objetivo es que cualquier persona pueda reproducir un flujo completo de aprendizaje profundo con IA que combine:
+The goal is to make deep, AI-assisted self-learning fully reproducible by combining:
 
-- **Sesiones de estudio guiadas en Obsidian** (registro íntegro, diagnóstico inicial, repaso acumulativo y destilación de conceptos al grafo de conocimiento).
-- **Material visual explicativo de alta precisión**: pizarras y *slides* editables en **Excalidraw** y **vídeos animados en español** estilo *3Blue1Brown / Manim* con ecuaciones LaTeX reales y narración neural.
-- **Rigor docente y protocolo anti-alucinación**: la IA actúa como un profesor exigente que verifica y contrasta sus afirmaciones antes de enseñarlas, valida visualmente cada diagrama o fotograma antes de entregarlo y evalúa la comprensión real sin atajos.
-
----
-
-## Principios pedagógicos y anti-alucinación
-
-Este proyecto parte de una premisa clara: **aprender con IA solo funciona si la IA es estricta consigo misma y con el estudiante**.
-
-1. **Verificación previa y contraste múltiple (anti-alucinación)**
-   - Antes de explicar un bloque, trazar un mapa conceptual o escribir una ecuación, el agente contrasta hechos críticos, definiciones, teoremas, signos y mecanismos (mediante subagentes de verificación o fuentes fiables) para detectar inconsistencias y evitar alucinaciones.
-   - Si algo es dudoso o requiere confirmación, se verifica antes de incorporarlo a la explicación o a la nota de Obsidian.
-2. **Enseñanza desde primeros principios**
-   - Se prioriza el *por qué existe* un concepto, qué problema resuelve y cuál es su intuición geométrica o causal, antes que memorizar sintaxis o documentación superficial.
-3. **Evaluación exigente sin pistas**
-   - **Diagnóstico inicial** (día 1) para detectar qué dominas ya y no hacerte perder el tiempo repitiendo lo sabido.
-   - **Repaso acumulativo** (día 2+) que mezcla conceptos de sesiones anteriores y refuerza los puntos débiles.
-   - **Quizzes intermedios y test final** con reglas estrictas anti-pistas: opciones de igual longitud y densidad técnica, distractores plausibles basados en confusiones reales, neutralidad tipográfica y rotación real de respuestas correctas.
-4. **QA visual obligatorio antes de entregar contenido**
-   - Ningún diagrama Excalidraw ni ningún vídeo se entrega «a ciegas»: primero se validan programáticamente y se inspeccionan en vista previa PNG (fotogramas clave y hoja de contacto) para garantizar cero solapamientos, texto legible, tildes correctas y contraste limpio.
-5. **Registro íntegro y conocimiento duradero**
-   - Cada sesión diaria se guarda completa en Obsidian (sin resúmenes telegráficos) y, al cerrar, el agente propone notas atómicas para destilar los conceptos consolidados a tu base de conocimiento.
+- **Guided learning sessions in Obsidian** (complete session logs, initial diagnostics, cumulative spaced review, and distillation of atomic concepts into your knowledge graph).
+- **High-precision visual learning materials**: editable **Excalidraw** whiteboards/slides and **animated explainer videos** in the style of *3Blue1Brown / Manim* with real LaTeX equations and neural text-to-speech narration.
+- **Strict teaching standards and anti-hallucination protocol**: the AI behaves like a demanding instructor that cross-checks and verifies its claims before teaching them, visually QA-checks every diagram and video frame before delivery, and tests real understanding without shortcuts.
 
 ---
 
-## Estructura del repositorio
+## Pedagogical & Anti-Hallucination Principles
+
+This project is built on a simple premise: **learning with AI only works when the AI is strict with itself and with the learner**.
+
+1. **Pre-teaching fact verification & cross-checking (anti-hallucination)**
+   - Before teaching a concept block, drawing a concept map, or writing an equation, the agent cross-checks critical facts, definitions, theorems, signs, and mechanisms (via verification subagents or authoritative sources) to catch inconsistencies and prevent hallucinations.
+   - Uncertain claims are verified before entering the explanation or the Obsidian note.
+2. **First-principles teaching**
+   - Explanations prioritize *why* a concept exists, what problem breaks without it, and its geometric or causal intuition rather than memorizing documentation or API syntax.
+3. **Rigorous, cue-free assessment**
+   - **Initial diagnostic** (Day 1) to map what you already master and skip redundant explanations.
+   - **Cumulative review** (Day 2+) blending concepts from all prior sessions on the topic and targeting recorded weak spots.
+   - **Intermediate quizzes and final tests** following strict anti-cue rules: equal option length and technical density, plausible distractors rooted in real misconceptions, uniform formatting/tone, and genuine rotation of correct answer letters.
+4. **Mandatory visual QA before delivery**
+   - No Excalidraw diagram or video is ever delivered "blind": every asset is programmatically validated and visually inspected via PNG previews (multi-point keyframes and contact sheets) to guarantee zero overlaps, crisp legibility, accurate math notation, and clean contrast.
+5. **Complete session logs & durable knowledge**
+   - Each daily session is recorded in full in Obsidian (no telegraphic summaries), and at the end of the session the agent proposes atomic concept notes to distill consolidated ideas into your knowledge base.
+
+---
+
+## Repository Structure
 
 ```text
 .
 ├── README.md
 ├── .gitignore
 └── skills/
-    ├── learning-session/                  # Tutor socrático en Obsidian + Excalidraw
+    ├── learning-session/                  # Socratic tutor in Obsidian + Excalidraw
     │   ├── SKILL.md
     │   ├── references/
-    │   │   └── excalidraw-schema.md       # Patrones visuales y guía de QA para pizarras
+    │   │   └── excalidraw-schema.md       # Visual patterns & mandatory QA guide
     │   └── scripts/
-    │       └── excalidraw_builder.py      # Generador y validador de archivos .excalidraw.md
-    └── visual-explainer-video/            # Vídeos animados estilo 3Blue1Brown en español
+    │       └── excalidraw_builder.py      # .excalidraw.md generator & validator
+    └── visual-explainer-video/            # 3Blue1Brown-style animated explainer videos
         ├── SKILL.md
         ├── scripts/
-        │   └── video_engine.py            # Motor de render RGBA + LaTeX + edge-tts + MP4
+        │   └── video_engine.py            # RGBA + LaTeX + edge-tts + MP4 render engine
         └── examples/
-            └── mahalanobis_example.py     # Ejemplo completo ejecutable (QA + render)
+            └── mahalanobis_example.py     # End-to-end runnable example (QA + render)
 ```
 
 ---
 
-## Skills incluidas
+## Included Skills
 
 ### 1. `learning-session`
-Ruta: [`skills/learning-session/SKILL.md`](skills/learning-session/SKILL.md)
+Path: [`skills/learning-session/SKILL.md`](skills/learning-session/SKILL.md)
 
-Conduce sesiones interactivas de aprendizaje en Obsidian con un flujo de 6 pasos:
+Conducts interactive learning sessions in Obsidian through a structured 6-step workflow:
 
-1. **Lectura previa del grafo** y de sesiones anteriores del mismo tema.
-2. **Diagnóstico inicial** (día 1) o **test de repaso acumulativo** (día 2+).
-3. **Plan verificado y mapa visual en Excalidraw**: verificación factual previa + mapa de bloques generado con `excalidraw_builder.py` y revisado visualmente.
-4. **Enseñanza intuitiva bloque a bloque**: explicaciones desde primeros principios, *slides* y diagramas Excalidraw incrustados inline, y mini-quizzes tras cada bloque.
-5. **Test final de consolidación** al cierre de la sesión diaria.
-6. **Propuesta de destilación** de conceptos atómicos hacia `knowledge_base/concepts/` (siempre con confirmación previa del usuario).
+1. **Prior graph & session lookup**: reads related notes and previous sessions on the same topic.
+2. **Initial diagnostic** (Day 1) or **cumulative review quiz** (Day 2+).
+3. **Verified learning plan & Excalidraw roadmap**: factual verification first, then a block roadmap generated with `excalidraw_builder.py` and visually inspected.
+4. **First-principles block-by-block teaching**: intuitive explanations, inline Excalidraw whiteboard slides/diagrams, and mini-quizzes after each block.
+5. **Final consolidation test** at the close of each daily session.
+6. **Knowledge graph distillation proposal** for atomic notes in `knowledge_base/concepts/` (always requiring explicit user confirmation).
 
 ### 2. `visual-explainer-video`
-Ruta: [`skills/visual-explainer-video/SKILL.md`](skills/visual-explainer-video/SKILL.md)
+Path: [`skills/visual-explainer-video/SKILL.md`](skills/visual-explainer-video/SKILL.md)
 
-Genera vídeos didácticos en MP4 (`1280×720`, 30 fps, H.264 + audio AAC normalizado en español + capítulos por escena) para explicar transformaciones, iteraciones o intuiciones geométricas y matemáticas en movimiento:
+Generates didactic MP4 videos (`1280×720`, 30 fps, H.264 + normalized AAC narration + per-scene MP4 chapters) to explain transformations, iterations, or geometric and algorithmic intuitions in motion:
 
-- **Estética oscura estilo 3Blue1Brown / Manim** sobre lienzo RGBA con supersampling 2x (`PlotCanvas` + `PanelBuilder` con detección automática de *overflow*).
-- **Ecuaciones LaTeX reales** en `\displaystyle` compiladas con `pdflatex` (TinyTeX) + `pypdfium2`, reutilizables tanto en el panel lateral como dentro del propio gráfico.
-- **Narración neural en español** con `edge-tts` (`es-ES-AlvaroNeural` o `es-ES-ElviraNeural`), normalizada con `loudnorm` y con caché por hash para iterar rápido.
-- **Modo `--qa-only`** que genera en segundos 3 fotogramas clave por escena (`20%`, `58%`, `92%`) y una hoja de contacto (`qa_contact_sheet.png`) para inspección visual previa al render completo.
+- **Dark 3Blue1Brown / Manim aesthetic** on a 2x-supersampled RGBA canvas (`PlotCanvas` + `PanelBuilder` with automatic overflow detection).
+- **Real LaTeX equations** in `\displaystyle` compiled via `pdflatex` (TinyTeX) + `pypdfium2`, usable both in the side panel and directly inside the plot.
+- **Neural TTS narration** via `edge-tts` (default `en-US-AndrewNeural`, easily configurable to any `edge-tts` voice such as `en-US-AriaNeural` or `es-ES-AlvaroNeural`), EBU R128 `loudnorm` audio normalization, and hash-based caching for fast iteration.
+- **Fast `--qa-only` mode** that renders 3 keyframes per scene (`20%`, `58%`, `92%`) and a contact sheet (`qa_contact_sheet.png`) in seconds for visual inspection before encoding the full video.
 
-### Cuándo usar Excalidraw vs. Vídeo animado
+### When to Use Excalidraw vs. Animated Video
 
-| Necesidad didáctica | Herramienta recomendada |
+| Pedagogical Need | Recommended Tool |
 | --- | --- |
-| Mapas de bloques, redes conceptuales, comparativas antes/después, cuadrantes 2×2, árboles de decisión, pizarras editables | **Excalidraw** (`learning-session`) |
-| Transformaciones geométricas, deformación de rejillas, convergencia iterativa, algoritmos paso a paso con narración hablada | **Vídeo animado MP4** (`visual-explainer-video`) |
+| Block roadmaps, concept networks, before/after comparisons, 2×2 trade-off matrices, decision trees, editable whiteboards | **Excalidraw** (`learning-session`) |
+| Geometric transformations, grid warping, iterative convergence, step-by-step algorithms with spoken narration | **Animated MP4 Video** (`visual-explainer-video`) |
 
 ---
 
-## Requisitos e instalación
+## Requirements & Setup
 
-### 1. Dependencias de Python
+### 1. Python Dependencies
 
-Requiere **Python 3.10+** y los siguientes paquetes:
+Requires **Python 3.10+** and the following packages:
 
 ```bash
 pip install edge-tts imageio-ffmpeg pillow pypdfium2
 ```
 
-### 2. Compilador LaTeX (para ecuaciones en `visual-explainer-video`)
+### 2. LaTeX Compiler (for equations in `visual-explainer-video`)
 
-Instala `pdflatex` mediante [TinyTeX](https://yihui.org/tinytex/) (ligero, sin requerir `sudo`) o TeX Live, asegurando que `pdflatex` esté en tu `PATH` o en `~/.local/bin/pdflatex`.
+Install `pdflatex` via [TinyTeX](https://yihui.org/tinytex/) (lightweight, no `sudo` required) or TeX Live, making sure `pdflatex` is available in your `PATH` or at `~/.local/bin/pdflatex`.
 
-> Las fuentes tipográficas usan `Segoe UI` / `Consolas` si están disponibles (por ejemplo en Windows/WSL) con *fallback* automático a `DejaVu Sans` / `DejaVu Sans Mono` en Linux.
+> Font rendering uses `Segoe UI` / `Consolas` when available (e.g., Windows/WSL) with automatic fallback to `DejaVu Sans` / `DejaVu Sans Mono` on Linux.
 
-### 3. Instalar las skills en tu agente de IA
+### 3. Install the Skills in Your AI Agent
 
-Copia (o enlaza simbólicamente) las carpetas de `skills/` al directorio de skills de tu agente o de tu bóveda de Obsidian. Por ejemplo:
+Copy (or symlink) the folders inside `skills/` into your AI agent's or Obsidian vault's skills directory:
 
 ```bash
-# Ejemplo para un directorio de skills global o de proyecto
-cp -r skills/learning-session skills/visual-explainer-video /ruta/a/tus/skills/
+cp -r skills/learning-session skills/visual-explainer-video /path/to/your/skills/
 ```
 
-### 4. Estructura recomendada en Obsidian
+### 4. Recommended Obsidian Vault Structure
 
-Las skills están preparadas para integrarse de forma limpia en una bóveda de Obsidian con la siguiente convención de carpetas (puedes adaptarla en cada `SKILL.md` si usas otra estructura):
+The skills follow this Obsidian folder convention out of the box (you can customize the paths in each `SKILL.md` to match your own vault):
 
 ```text
-tu-boveda/
-├── time/learning_sessions/          # Notas diarias: YYYY-MM-DD - <tema>.md
-├── knowledge_base/concepts/         # Notas atómicas destiladas tras cada sesión
-├── knowledge_base/sources/          # Fuentes o lecturas vinculadas
+your-vault/
+├── time/learning_sessions/          # Daily notes: YYYY-MM-DD - <topic>.md
+├── knowledge_base/concepts/         # Atomic concept notes distilled after each session
+├── knowledge_base/sources/          # Linked reference sources
 └── extras/
-    ├── _templates/                  # Plantillas de sesión y de concepto
+    ├── _templates/                  # Session and concept note templates
     └── _archieves/
-        ├── excalidraw/              # Pizarras y mapas .excalidraw.md
-        └── videos/                  # Vídeos MP4 embebidos en las sesiones
+        ├── excalidraw/              # .excalidraw.md whiteboards and maps
+        └── videos/                  # MP4 explainer videos embedded in sessions
 ```
 
 ---
 
-## Uso rápido
+## Quick Start
 
-### Probar el motor de vídeo (ejemplo incluido)
+### Test the Video Engine (Included Example)
 
-Primero ejecuta el modo de inspección rápida (`--qa-only`) para generar los fotogramas de control y la hoja de contacto sin renderizar todo el vídeo:
+First run the fast visual QA mode (`--qa-only`) to generate keyframes and the contact sheet without encoding the full video:
 
 ```bash
 python3 skills/visual-explainer-video/examples/mahalanobis_example.py --qa-only
 ```
 
-Una vez verificado que la hoja de contacto (`qa_contact_sheet.png`) no tiene solapes ni recortes, lanza el render completo en MP4:
+Once you have inspected `qa_contact_sheet.png` and confirmed there are no overlaps or clipped labels, render the full MP4:
 
 ```bash
 python3 skills/visual-explainer-video/examples/mahalanobis_example.py
 ```
 
-### Iniciar una sesión de aprendizaje con tu agente
+### Start a Learning Session with Your Agent
 
-Con las skills cargadas en tu agente de IA, basta con pedirle:
+With both skills loaded in your AI agent, prompt:
 
-> *"Quiero iniciar una `learning-session` sobre [tema]. Hazme primero el diagnóstico completo, verifica rigurosamente cada concepto antes de explicarlo y apóyate en diagramas Excalidraw y vídeos explicativos cuando ayude a ver la intuición."*
+> *"Let's start a `learning-session` on [topic]. Run a thorough initial diagnostic first, strictly fact-check every concept before explaining it, and generate Excalidraw diagrams or animated explainer videos whenever visual intuition helps."*
 
 ---
 
-## Licencia
+## License
 
-Pendiente de definir por el autor (por ejemplo, MIT).
+TBD (e.g., MIT).

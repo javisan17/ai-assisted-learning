@@ -3,7 +3,7 @@ r"""
 Reusable 3Blue1Brown / Manim-inspired visual explainer video engine (v2).
 
 Features:
-- edge-tts neural Spanish narration with hash-based cache, lead-in silence & EBU R128 loudnorm
+- edge-tts neural narration with hash-based cache, lead-in silence & EBU R128 loudnorm
 - TinyTeX pdflatex (\displaystyle by default) + pypdfium2 RGBA sprites with hash cache
 - 2x supersampled RGBA Pillow plot canvas (supports halos, glows, translucent fills & plot LaTeX)
 - High-level PlotCanvas & PanelBuilder UI helpers (word-wrap + automatic overflow detection)
@@ -165,7 +165,7 @@ def get_audio_duration(path: Path) -> float:
 async def generate_all_tts(
     scenes: Sequence[SceneSpec],
     audio_dir: Path,
-    voice: str = "es-ES-AlvaroNeural",
+    voice: str = "en-US-AndrewNeural",
     rate: str = "-2%",
 ) -> Dict[str, Path]:
     audio_dir.mkdir(parents=True, exist_ok=True)
@@ -872,7 +872,7 @@ def render_explainer_video(
     draw_panel_fn: Callable[[Image.Image, ImageDraw.ImageDraw, str, float, float, Dict[str, Image.Image], Dict[str, ImageFont.FreeTypeFont]], None],
     output_mp4: Path,
     work_dir: Path,
-    voice: str = "es-ES-AlvaroNeural",
+    voice: str = "en-US-AndrewNeural",
     rate: str = "-2%",
     fps: int = FPS,
     aa: int = AA,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Minimal working example demonstrating how to build a 3Blue1Brown-style
-explainer video using `_agents/skills/visual-explainer-video/scripts/video_engine.py` (v2):
-- Spanish tildes in both narration (proper edge-tts pronunciation) and on-screen text
+explainer video using `skills/visual-explainer-video/scripts/video_engine.py` (v2):
+- Natural English narration via edge-tts and clean on-screen text
 - PlotCanvas (RGBA glow points, warped grid, pill labels, in-plot LaTeX)
 - PanelBuilder (word-wrap, LaTeX cards, progressive bullets, overflow detection)
 - Fast `--qa-only` mode before full MP4 export
@@ -22,20 +22,20 @@ import video_engine as ve
 
 SCENES = [
     ve.SceneSpec(
-        id="s1_correlacion",
-        header_label="1 / 2 · correlación y elipse",
+        id="s1_correlation",
+        header_label="1 / 2 · correlation and ellipse",
         narration=(
-            "Cuando dos variables están muy correlacionadas, la nube de datos forma una elipse inclinada "
-            "y los círculos euclídeos engañan al medir qué punto es realmente atípico."
+            "When two variables are strongly correlated, the data cloud stretches into a tilted ellipse, "
+            "and Euclidean circles mislead us about which point is truly an outlier."
         ),
         pad_seconds=0.55,
     ),
     ve.SceneSpec(
-        id="s2_blanqueado",
-        header_label="2 / 2 · rotar y blanquear",
+        id="s2_whitening",
+        header_label="2 / 2 · rotate and whiten",
         narration=(
-            "La distancia de Mahalanobis rota el espacio hacia los ejes propios y divide por cada "
-            "desviación típica, devolviendo una geometría circular donde lo normal y lo atípico se separan con claridad."
+            "Mahalanobis distance rotates the space onto its principal axes and divides by each "
+            "standard deviation, restoring circular geometry where normal and anomalous points cleanly separate."
         ),
         pad_seconds=0.70,
     ),
@@ -59,7 +59,7 @@ LATEX_SPECS = {
 
 def draw_plot(pd, pw, ph, sid, u, _t, fonts, tex):
     pc = ve.PlotCanvas(pd, pw, ph, fonts, scale=92.0)
-    p = ve.ease_in_out(u) if sid == "s2_blanqueado" else 0.0
+    p = ve.ease_in_out(u) if sid == "s2_whitening" else 0.0
 
     # Smoothly un-rotate and whiten the space from tilted ellipse -> unit circle
     ang = math.pi / 4.0 * (1.0 - p)
@@ -75,7 +75,7 @@ def draw_plot(pd, pw, ph, sid, u, _t, fonts, tex):
         matrix=((ca * sx, -sa * sy), (sa * sx, ca * sy)),
         width=1,
     )
-    pc.draw_axes(xlabel="z1 (altura)", ylabel="z2 (envergadura)", ticks=(-3, -2, -1, 1, 2, 3))
+    pc.draw_axes(xlabel="z1 (height)", ylabel="z2 (arm span)", ticks=(-3, -2, -1, 1, 2, 3))
 
     # Translucent ellipse fill + glowing contour
     pts = []
@@ -103,26 +103,26 @@ def draw_plot(pd, pw, ph, sid, u, _t, fonts, tex):
 
 def draw_panel(frame, d, sid, u, _t, tex, fonts):
     pb = ve.PanelBuilder(frame, d, fonts, tex, scene_id=sid)
-    if sid == "s1_correlacion":
-        pb.heading("1. el problema de la correlación", color=ve.GOLD)
+    if sid == "s1_correlation":
+        pb.heading("1. the correlation problem", color=ve.GOLD)
         pb.latex_box("mahal", border=ve.GOLD)
-        pb.bullet("la nube está estirada a 45 grados por la correlación entre variables.", dot_color=ve.CYAN, opacity=ve.sub_progress(u, 0.05, 0.25))
-        pb.bullet("el círculo euclídeo ignora la covarianza y confunde puntos normales con atípicos.", dot_color=ve.RED, opacity=ve.sub_progress(u, 0.30, 0.55))
+        pb.bullet("the cloud stretches at 45 degrees due to variable correlation.", dot_color=ve.CYAN, opacity=ve.sub_progress(u, 0.05, 0.25))
+        pb.bullet("Euclidean circles ignore covariance and confuse normal points with outliers.", dot_color=ve.RED, opacity=ve.sub_progress(u, 0.30, 0.55))
         pb.callout(
-            "intuición clave",
-            "medir distancia sin conocer la forma de la nube distorsiona la anomalía real.",
+            "key intuition",
+            "measuring distance without knowing the cloud shape distorts true anomaly.",
             color=ve.RED,
             opacity=ve.sub_progress(u, 0.60, 0.82),
         )
     else:
-        pb.heading("2. rotación + blanqueado", color=ve.CYAN)
+        pb.heading("2. rotation + whitening", color=ve.CYAN)
         pb.latex_box("white", border=ve.CYAN)
-        pb.bullet("R traspuesta alinea la elipse con los ejes principales.", dot_color=ve.VIOLET, opacity=ve.sub_progress(u, 0.08, 0.30))
-        pb.bullet("Lambda a la menos un medio reescala cada eje a varianza unitaria.", dot_color=ve.CYAN, opacity=ve.sub_progress(u, 0.35, 0.60))
+        pb.bullet("R transpose aligns the ellipse with its principal axes.", dot_color=ve.VIOLET, opacity=ve.sub_progress(u, 0.08, 0.30))
+        pb.bullet("Lambda^(-1/2) rescales each axis to unit variance.", dot_color=ve.CYAN, opacity=ve.sub_progress(u, 0.35, 0.60))
         pb.metric_box(
             [
-                ("punto A (normal):  dentro de 2σ", ve.GREEN),
-                ("punto B (atípico): lejos del radio", ve.RED),
+                ("point A (normal):  within 2σ", ve.GREEN),
+                ("point B (outlier): outside radius", ve.RED),
             ],
             border=ve.GREEN,
             opacity=ve.sub_progress(u, 0.65, 0.88),
@@ -137,7 +137,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     ve.render_explainer_video(
-        title="demo: distancia de mahalanobis",
+        title="demo: mahalanobis distance",
         scenes=SCENES,
         latex_specs=LATEX_SPECS,
         draw_plot_fn=draw_plot,

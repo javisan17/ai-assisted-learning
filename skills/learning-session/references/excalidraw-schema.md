@@ -1,116 +1,116 @@
-# guía visual y esquema de diagramas excalidraw para obsidian
+# visual guide and schema for Obsidian Excalidraw diagrams
 
-el plugin `obsidian-excalidraw-plugin` guarda los dibujos en `extras/_archieves/excalidraw/` con extensión `.excalidraw.md`.
+The `obsidian-excalidraw-plugin` stores drawings in `extras/_archieves/excalidraw/` with the `.excalidraw.md` extension.
 
-**regla de oro (prohibido "puro texto entre cajitas"):** si un diagrama puede sustituirse por una lista con viñetas en markdown sin perder comprensión, está mal diseñado. los dibujos en excalidraw existen para revelar **relaciones espaciales, causales, comparativas o geométricas** que el texto corrido no deja ver de un vistazo. la explicación extensa vive siempre en el markdown de la sesión; el excalidraw es la pizarra visual.
-
----
-
-## 1. tres tipos de dibujos y dónde van
-
-cada dibujo se guarda como **archivo individual `.excalidraw.md`** en `extras/_archieves/excalidraw/` y se embebe con `![[<nombre>.excalidraw|100%]]`:
-
-1. **mapa de bloques / hoja de ruta** *(obligatorio en día 1; enlazado en día 2+)*
-   - **archivo:** `excalidraw - YYYY-MM-DD - <tema> - mapa.excalidraw.md`
-   - **ubicación en la nota:** `## 2. mapa del tema (excalidraw)`
-   - **propósito:** mantener la división por bloques del tema, pero con jerarquía visual limpia y flechas de dependencia entre bloques (no bloques llenos de texto).
-2. **mapa relacional o comparativo de conceptos** *(cuando el tutor vea valor o el usuario lo pida)*
-   - **archivo:** `excalidraw - YYYY-MM-DD - <concepto>.excalidraw.md`
-   - **ubicación en la nota:** incrustado **justo en el subapartado correspondiente de `## 3. desarrollo guiado`** (no apilado arriba en `## 2.`).
-   - **propósito:** mostrar cómo se conectan ideas, por qué nace un método frente a otro, árboles de decisión o *trade-offs* en 2 ejes.
-3. **slide visual explicativa (1 concepto = 1 pizarra)** *(cuando el tutor vea valor o el usuario lo pida)*
-   - **archivo:** `excalidraw - YYYY-MM-DD - <concepto>.excalidraw.md`
-   - **ubicación en la nota:** incrustado **justo en el subapartado exacto de `## 3. desarrollo guiado`** donde se explica ese mecanismo.
-   - **propósito:** explicar una intuición o mecanismo concreto de un vistazo (nubes de puntos, fronteras, curvas, paneles antes/después, dendrogramas, arquitecturas o estados) como una diapositiva de pizarra editable.
+**golden rule (no "plain text inside boxes"):** if a diagram can be replaced by a Markdown bullet list without losing comprehension, it is poorly designed. Excalidraw drawings exist to reveal **spatial, causal, comparative, or geometric relationships** that prose cannot show at a glance. Full explanations always live in the session Markdown; Excalidraw is the visual whiteboard.
 
 ---
 
-## 2. catálogo de 6 patrones visuales
+## 1. three drawing types and where they belong
 
-antes de dibujar, elegir el patrón que mejor encaja con la naturaleza del concepto:
+Each drawing is saved as an **individual `.excalidraw.md` file** in `extras/_archieves/excalidraw/` and embedded with `![[<name>.excalidraw|100%]]`:
 
-1. **ruta por bloques (mapa general):** base transversal arriba/izquierda, ramas paralelas en una zona translúcida (`zone`) y convergencia al cierre, con flechas etiquetadas cortas indicando qué alimenta a qué.
-2. **antes vs después / problema vs solución:** dos o tres paneles limpios (`panel`) lado a lado mostrando el mismo escenario bajo el enfoque ingenuo (que falla) frente al mecanismo correcto (que lo resuelve).
-3. **red causal / mapa conceptual:** zonas semánticas translúcidas (`zone` con `fill_style="hachure"`, `opacity=24-32`), nodos breves (título + subtítulo de 2-4 palabras) y flechas etiquetadas con **verbos o relaciones reales** (*"resuelve"*, *"asume"*, *"caso límite (σ → 0)"*, *"falla cuando"*).
-4. **espectro o cuadrante 2x2 de trade-offs:** `axes(..., quadrant=True, poles={...})` posicionando conceptos según dos ejes opuestos (ej. *duro ↔ blando*, *sesgo ↔ varianza*, *latencia ↔ throughput*).
-5. **escena geométrica / matemática:** `axes()`, `point()` / `point_cloud()`, `ellipse_contour()` (elipses rotadas para covarianzas o conjuntos de venn) y `polyline()` (fronteras, curvas, árboles, líneas de corte discontinuas).
-6. **flujo mecánico / árbol de decisión:** pasos con flujo real de datos o bifurcaciones explícitas con `shape="diamond"` (`¿cumple condición?` → ramas `sí` / `no`).
-
----
-
-## 3. reglas de densidad, estética y estilo
-
-- **presupuesto de texto estricto:**
-  - dentro de un nodo: título breve (2-5 palabras) + subtítulo opcional (2-5 palabras). máximo ~14-16 palabras y 2-3 líneas por nodo.
-  - prohibido meter párrafos, listas numeradas o 5 viñetas dentro de un rectángulo.
-  - usar texto flotante (`note`) para anotaciones de pizarra y `badge` para conclusiones cortas de 1 línea.
-- **estética nativa de la bóveda:**
-  - fondo claro `#ffffff` (`theme: light`), tipografía `fontFamily: 5` (excalifont) para títulos/nodos y `fontFamily: 6` (sans) para subtítulos y etiquetas de flecha.
-  - paleta limpia open color: `ink` (`#1e1e1e`), `blue` (`#1971c2`), `green` (`#2f9e44`), `red` (`#e03131`), `orange` (`#e8590c`), `violet` (`#6741d9`), `teal` (`#0c8599`), `yellow` (`#d97706`), `muted` (`#868e96`).
-  - rellenos suaves (`soft`) o rayados translúcidos (`hachure` con `opacity: 24-35`) en lugar de cajas opacas saturadas.
-- **ortografía y notación:** usar tildes correctas en español y símbolos unicode matemáticos limpios (`σ`, `ε`, `Δ`, `μ`, `→`, `↔`, `≤`, `≥`, `×`, `·`). **cero emojis ni iconos gráficos** en ningún elemento.
-- **corredores de aire para flechas etiquetadas:** dejar al menos 90-130 px libres entre nodos unidos por flechas con texto para que la etiqueta respire sin chocar con los bordes ni con títulos de zonas.
+1. **block roadmap / study map** *(mandatory on Day 1; linked on Day 2+)*
+   - **file:** `excalidraw - YYYY-MM-DD - <topic> - map.excalidraw.md`
+   - **note location:** `## 2. topic map (excalidraw)`
+   - **purpose:** show the block breakdown of the topic with clean visual hierarchy and dependency arrows between blocks (not text-stuffed rectangles).
+2. **relational or comparative concept map** *(whenever the tutor sees value or the user asks)*
+   - **file:** `excalidraw - YYYY-MM-DD - <concept>.excalidraw.md`
+   - **note location:** embedded **inline in the exact subsection of `## 3. guided walkthrough`** (not stacked up in `## 2.`).
+   - **purpose:** show how ideas connect, why one method emerges to fix another, decision trees, or 2-axis *trade-offs*.
+3. **explanatory visual slide (1 concept = 1 whiteboard)** *(whenever the tutor sees value or the user asks)*
+   - **file:** `excalidraw - YYYY-MM-DD - <concept>.excalidraw.md`
+   - **note location:** embedded **inline in the exact subsection of `## 3. guided walkthrough`** where that mechanism is explained.
+   - **purpose:** convey a specific intuition or mechanism at a glance (point clouds, decision boundaries, curves, before/after panels, dendrograms, architectures, or state transitions) as an editable whiteboard slide.
 
 ---
 
-## 4. generación mediante `scripts/excalidraw_builder.py` (flujo obligatorio)
+## 2. catalog of 6 visual patterns
 
-**no escribir json de excalidraw a mano.** generar siempre cada diagrama con un script temporal en `scratch/` que importe `_agents/skills/learning-session/scripts/excalidraw_builder.py` (nunca dejar scripts ni pngs temporales dentro de la bóveda).
+Before drawing, pick the pattern that best matches the nature of the concept:
 
-### primitivas principales de `Canvas`
-- `c.title(text, x, y, subtitle=..., underline_w=..., accent="blue")`: cabecera de pizarra sin cajas.
-- `c.note(text, x, y, color=..., font_size=15, align="left")`: texto flotante libre.
-- `c.badge(text, cx, cy, color="red")`: etiqueta compacta tipo píldora para conclusiones o hitos.
-- `c.zone(x, y, w, h, label=..., color="blue", fill_style="hachure", opacity=26, label_pos="top-left")`: región semántica translúcida (`label_pos`: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-right`).
-- `c.panel(x, y, w, h, title=..., subtitle=..., color="blue")`: panel limpio para comparativas lado a lado.
-- `c.node(text, cx, cy, subtitle=..., shape="rectangle"|"ellipse"|"diamond", color="blue", fill="soft"|"transparent"|"hachure", w=..., h=...)`: nodo auto-dimensionado que devuelve un `ElementRef` conectable.
-- `c.arrow(src, dst, label=..., color=..., dashed=False, bidirectional=False, curve=0.0, src_side="auto", dst_side="auto")`: flecha recta o curva con anclaje automático al borde y etiqueta centrada vinculada (`containerId`).
-- `c.polyline(points, color=..., dashed=False, curved=False, closed=False, fill="none")`: fronteras, curvas, ramas de árbol/dendrograma, líneas de corte.
-- `c.axes(x, y, w, h, xlabel=..., ylabel=..., quadrant=False, poles={...})`: ejes cartesianos en l o cuadrante 2x2.
-- `c.point(cx, cy, r=6, color="blue", hollow=False, label=...)`: punto de datos o centroide.
-- `c.point_cloud(points, color="blue", halo=True, label=...)`: nube de puntos + halo elíptico translúcido.
-- `c.ellipse_contour(cx, cy, rx, ry, angle_deg=0, color="blue", dashed=True, opacity=32)`: elipse rotada (covarianzas, conjuntos, regiones).
+1. **block roadmap (general map):** foundational layer on top/left, parallel branches inside a translucent region (`zone`), and convergence at the end, connected by short labeled arrows showing what feeds into what.
+2. **before vs. after / problem vs. solution:** two or three clean panels (`panel`) side by side contrasting the same scenario under the naive approach (which fails) versus the sound mechanism (which solves it).
+3. **causal network / concept map:** translucent semantic regions (`zone` with `fill_style="hachure"`, `opacity=24-32`), concise nodes (title + 2–4 word subtitle), and arrows labeled with **real verbs or relationships** (*"solves"*, *"assumes"*, *"limiting case (σ → 0)"*, *"fails when"*).
+4. **spectrum or 2x2 trade-off quadrant:** `axes(..., quadrant=True, poles={...})` placing concepts along two opposing axes (e.g., *hard ↔ soft*, *bias ↔ variance*, *latency ↔ throughput*).
+5. **geometric / mathematical scene:** `axes()`, `point()` / `point_cloud()`, `ellipse_contour()` (rotated ellipses for covariances or Venn regions), and `polyline()` (boundaries, curves, trees, dashed cut lines).
+6. **mechanical flow / decision tree:** real data-flow steps or explicit branches using `shape="diamond"` (`condition holds?` → `yes` / `no` branches).
 
-### ejemplo mínimo de uso desde `scratch/`
+---
+
+## 3. density, aesthetic, and style rules
+
+- **strict text budget:**
+  - inside a node: short title (2–5 words) + optional subtitle (2–5 words). Maximum ~14–16 words and 2–3 lines per node.
+  - never put paragraphs, numbered lists, or 5 bullets inside a rectangle.
+  - use floating text (`note`) for whiteboard annotations and `badge` for concise 1-line takeaways.
+- **clean light-canvas aesthetic:**
+  - light background `#ffffff` (`theme: light`), `fontFamily: 5` (Excalifont) for titles/nodes and `fontFamily: 6` (sans) for subtitles and arrow labels.
+  - clean Open Color palette: `ink` (`#1e1e1e`), `blue` (`#1971c2`), `green` (`#2f9e44`), `red` (`#e03131`), `orange` (`#e8590c`), `violet` (`#6741d9`), `teal` (`#0c8599`), `yellow` (`#d97706`), `muted` (`#868e96`).
+  - soft fills (`soft`) or translucent hatching (`hachure` with `opacity: 24-35`) instead of heavy opaque boxes.
+- **spelling and notation:** use clean Unicode mathematical symbols (`σ`, `ε`, `Δ`, `μ`, `→`, `↔`, `≤`, `≥`, `×`, `·`). **zero emojis or graphic icons** in any element.
+- **breathing room for labeled arrows:** leave at least 90–130 px of open space between nodes connected by labeled arrows so the label never collides with box borders or zone titles.
+
+---
+
+## 4. generation via `scripts/excalidraw_builder.py` (mandatory workflow)
+
+**do not hand-write Excalidraw JSON.** Always generate each diagram from a temporary script in `scratch/` that imports `skills/learning-session/scripts/excalidraw_builder.py` (never leave temporary scripts or PNGs inside the vault).
+
+### core `Canvas` primitives
+- `c.title(text, x, y, subtitle=..., underline_w=..., accent="blue")`: box-free whiteboard header.
+- `c.note(text, x, y, color=..., font_size=15, align="left")`: free floating text.
+- `c.badge(text, cx, cy, color="red")`: compact pill tag for takeaways or milestones.
+- `c.zone(x, y, w, h, label=..., color="blue", fill_style="hachure", opacity=26, label_pos="top-left")`: translucent semantic region (`label_pos`: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-right`).
+- `c.panel(x, y, w, h, title=..., subtitle=..., color="blue")`: clean panel for side-by-side comparisons.
+- `c.node(text, cx, cy, subtitle=..., shape="rectangle"|"ellipse"|"diamond", color="blue", fill="soft"|"transparent"|"hachure", w=..., h=...)`: auto-sized node returning a connectable `ElementRef`.
+- `c.arrow(src, dst, label=..., color=..., dashed=False, bidirectional=False, curve=0.0, src_side="auto", dst_side="auto")`: straight or curved arrow with automatic edge anchoring and bound centered label (`containerId`).
+- `c.polyline(points, color=..., dashed=False, curved=False, closed=False, fill="none")`: boundaries, curves, tree/dendrogram branches, cut lines.
+- `c.axes(x, y, w, h, xlabel=..., ylabel=..., quadrant=False, poles={...})`: L-shaped Cartesian axes or 2x2 quadrant.
+- `c.point(cx, cy, r=6, color="blue", hollow=False, label=...)`: data point or centroid.
+- `c.point_cloud(points, color="blue", halo=True, label=...)`: point cloud + translucent elliptical halo.
+- `c.ellipse_contour(cx, cy, rx, ry, angle_deg=0, color="blue", dashed=True, opacity=32)`: rotated ellipse (covariances, sets, regions).
+
+### minimal usage example from `scratch/`
 ```python
 import sys
 from pathlib import Path
 
-sys.dont_write_bytecode = True  # evita crear __pycache__ dentro de la bóveda
-sys.path.insert(0, "/ruta/a/skills/learning-session/scripts")
+sys.dont_write_bytecode = True  # avoid creating __pycache__ inside the vault
+sys.path.insert(0, "/path/to/skills/learning-session/scripts")
 from excalidraw_builder import Canvas
 
 c = Canvas()
-c.title("intuición rápida", subtitle="problema -> mecanismo", underline_w=820)
-c.zone(40, 110, 780, 220, label="región conceptual", color="blue", opacity=24)
-a = c.node("enfoque ingenuo", 210, 220, subtitle="falla con ruido", color="red")
-b = c.node("enfoque robusto", 610, 220, subtitle="controla outliers", color="green")
-c.arrow(a, b, label="cambia la métrica", color="ink")
+c.title("quick intuition", subtitle="problem -> mechanism", underline_w=820)
+c.zone(40, 110, 780, 220, label="conceptual region", color="blue", opacity=24)
+a = c.node("naive approach", 210, 220, subtitle="fails under noise", color="red")
+b = c.node("robust approach", 610, 220, subtitle="controls outliers", color="green")
+c.arrow(a, b, label="change the metric", color="ink")
 
 print("warnings:", c.validate())
-c.render_preview("/ruta/a/scratch/qa_preview.png")
-# tras aprobar el qa visual con read_file:
-c.save("/ruta/a/tu-boveda/extras/_archieves/excalidraw/excalidraw - YYYY-MM-DD - ejemplo.excalidraw.md")
+c.render_preview("/path/to/scratch/qa_preview.png")
+# after approving visual QA with read_file:
+c.save("/path/to/your-vault/extras/_archieves/excalidraw/excalidraw - YYYY-MM-DD - example.excalidraw.md")
 ```
 
 ---
 
-## 5. protocolo de qa visual obligatorio
+## 5. mandatory visual QA protocol
 
-antes de guardar o entregar cualquier `.excalidraw.md` al usuario, ejecutar **siempre** estos 3 pasos:
-1. **validación automática (`c.validate()`):** resolver cualquier aviso de nodos saturados de texto, solapamientos entre nodos, flechas demasiado cortas para su etiqueta, enlaces rotos o emojis.
-2. **inspección visual real (`read_file`):** renderizar el png en `scratch/` con `c.render_preview(...)` y **abrirlo con `read_file`** para comprobar con los ojos:
-   - cero cruces de flechas sobre etiquetas de zona o títulos.
-   - cero textos recortados o apretados contra bordes.
-   - equilibrio visual claro y lectura inmediata en 3 segundos.
-3. **iterar si hace falta y guardar:** si hay cualquier defecto visual, corregir coordenadas/espaciado, volver a renderizar e inspeccionar; solo cuando el png quede limpio, guardar el `.excalidraw.md` definitivo en `extras/_archieves/excalidraw/` y embeberlo en la nota de sesión.
+Before saving or delivering any `.excalidraw.md` file to the user, **always** run these 3 steps:
+1. **automated validation (`c.validate()`):** resolve any warnings about text-heavy nodes, node overlaps, arrows too short for their label, broken bindings, or emojis.
+2. **real visual inspection (`read_file`):** render the PNG in `scratch/` with `c.render_preview(...)` and **open it with `read_file`** to verify with your own eyes:
+   - zero arrows crossing over zone labels or titles.
+   - zero clipped text or labels squeezed against borders.
+   - clean visual balance and immediate 3-second readability.
+3. **iterate if needed and save:** if any visual defect appears, adjust coordinates/spacing, re-render, and re-inspect; only once the PNG is clean, save the final `.excalidraw.md` in `extras/_archieves/excalidraw/` and embed it in the session note.
 
 ---
 
-## 6. referencia técnica del formato v2 generado
+## 6. technical reference for the generated v2 format
 
-`excalidraw_builder.py` emite automáticamente el formato nativo `excalidraw-plugin: parsed` compatible con obsidian excalidraw 2.x (obsidian lo abre editable al instante y lo comprime si el usuario lo edita después):
-- frontmatter con `excalidraw-plugin: parsed` y `tags: [excalidraw]`.
-- sección `## Text Elements` sincronizada con cada elemento de texto mediante `^<id>`.
-- bloque `## Drawing` envuelto en comentarios `%% ... %%` con json plano v2 (`version: 2`, `appState.theme: "light"`, `viewBackgroundColor: "#ffffff"`, `fontFamily: 5`, `boundElements` y `containerId` bidireccionales, `startBinding`/`endBinding` en flechas).
-- **dependencias locales esperadas:** python 3 con `pillow` y fuentes ttf locales (`segoepr.ttf` / `segoeui.ttf` en `/mnt/c/Windows/Fonts/` con fallback a `DejaVuSans.ttf`).
+`excalidraw_builder.py` automatically outputs the native `excalidraw-plugin: parsed` format compatible with Obsidian Excalidraw 2.x (Obsidian opens it editable immediately and compresses it if edited later):
+- YAML frontmatter with `excalidraw-plugin: parsed` and `tags: [excalidraw]`.
+- `## Text Elements` section synchronized with each text element via `^<id>`.
+- `## Drawing` block wrapped in `%% ... %%` comments containing plain v2 JSON (`version: 2`, `appState.theme: "light"`, `viewBackgroundColor: "#ffffff"`, `fontFamily: 5`, bidirectional `boundElements` and `containerId`, and `startBinding`/`endBinding` on arrows).
+- **expected local dependencies:** Python 3 with `pillow` and local TTF fonts (`segoepr.ttf` / `segoeui.ttf` on Windows/WSL with automatic fallback to `DejaVuSans.ttf` on Linux).

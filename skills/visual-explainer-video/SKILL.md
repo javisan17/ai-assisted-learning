@@ -1,85 +1,85 @@
 ---
 name: visual-explainer-video
 description: >-
-  Genera vídeos explicativos animados estilo 3Blue1Brown / Manim con ecuaciones
-  LaTeX reales y narración en español mediante text-to-speech (edge-tts). Úsalo
-  siempre que el usuario pida entender un concepto de forma visual, mediante una
-  explicación en vídeo, animación matemática/geométrica o vídeo estilo Manim,
-  tanto dentro de una learning-session como de forma independiente.
+  Generates 3Blue1Brown / Manim-style animated explainer videos with real LaTeX
+  equations and neural text-to-speech narration (edge-tts). Use whenever the user
+  wants to understand a concept visually via an explainer video, mathematical or
+  geometric animation, or Manim-style video—either inside a learning-session or
+  standalone.
 ---
 
-# visual-explainer-video — vídeos explicativos animados estilo 3blue1brown con tts
+# visual-explainer-video — 3Blue1Brown-style animated explainer videos with TTS
 
-## propósito y principios
-esta skill genera vídeos didácticos en mp4 (`1280×720`, 30 fps, h.264 + audio aac normalizado en español + capítulos por escena) que explican intuiciones matemáticas, geométricas, estadísticas o algorítmicas desde primeros principios, combinando:
-- **animaciones continuas suavizadas en rgba** (rejillas deformables, halos luminosos, regiones translúcidas, vectores, curvas de nivel, iteraciones paso a paso y transiciones *crossfade* suaves entre escenas) con estética oscura estilo *3blue1brown / manim*.
-- **ecuaciones latex reales en `\displaystyle`** compiladas en tipografía *computer modern* mediante `tinytex` (`pdflatex`) + `pypdfium2`, reutilizables tanto en el panel derecho como **dentro del propio gráfico izquierdo**.
-- **narración neural en español normalizada (`loudnorm`)** con micro-silencio inicial (`0.35 s`) para evitar cortes al reproducir en obsidian, generada con `edge-tts` (voz recomendada: `es-ES-AlvaroNeural`, alternativa femenina: `es-ES-ElviraNeural`).
-- **motor reutilizable local** en `_agents/skills/visual-explainer-video/scripts/video_engine.py`, sin depender de `sudo` ni librerías c del sistema (`cairo`/`pango`).
+## purpose and principles
+This skill generates didactic MP4 videos (`1280×720`, 30 fps, H.264 + loudness-normalized AAC narration + per-scene chapters) that explain mathematical, geometric, statistical, or algorithmic intuitions from first principles by combining:
+- **smooth RGBA animations** (deformable grids, glowing halos, translucent regions, vectors, level curves, step-by-step iterations, and smooth scene *crossfades*) with a dark *3Blue1Brown / Manim* aesthetic.
+- **real LaTeX equations in `\displaystyle`** compiled in *Computer Modern* via `tinytex` (`pdflatex`) + `pypdfium2`, reusable both in the right-hand panel and **directly inside the left-hand plot**.
+- **normalized neural TTS narration (`loudnorm`)** with a short lead-in silence (`0.35 s`) to avoid clipped audio playback in Obsidian, generated via `edge-tts` (recommended English voices: `en-US-AndrewNeural`, `en-US-AriaNeural`; any `edge-tts` language/voice is supported via the `voice` parameter).
+- **local reusable engine** at `skills/visual-explainer-video/scripts/video_engine.py`, requiring neither `sudo` nor system C graphics libraries (`cairo`/`pango`).
 
-**frontera con excalidraw (`learning-session`):** usar esta skill cuando haga falta ver una **transformación, iteración o mecanismo en movimiento** acompañado de narración; para estructura estática, mapas de bloques, redes conceptuales, cuadrantes 2x2 o pizarras editables, usar los diagramas excalidraw de `learning-session`.
+**boundary with Excalidraw (`learning-session`):** use this skill when you need to see a **transformation, iteration, or mechanism in motion** accompanied by spoken narration; for static structure, block roadmaps, concept networks, 2x2 quadrants, or editable whiteboards, use the Excalidraw diagrams in `learning-session`.
 
-*(si en el futuro el entorno cuenta además con `manim` community instalado y operativo, se puede usar `manim` manteniendo el mismo guion por escenas, la misma paleta, la misma calidad de audio y el mismo qa visual obligatorio).*
-
----
-
-## flujo de ejecución obligatorio (6 pasos)
-
-### paso 1: diseñar el guion visual y la narración hablada (5–8 escenas)
-antes de escribir código, planificar un guion conciso (~90–180 segundos en total; idealmente 15–25 s por escena para mantener ritmo vivo) estructurado desde primeros principios:
-1. **apertura con problema o paradoja:** mostrar visualmente por qué la intuición ingenua o el método clásico falla (ej. círculo euclídeo equivocándose con variables correlacionadas, mínimos locales, *overfitting*, etc.).
-2. **mecanismo geométrico paso a paso:** descomponer la fórmula en movimientos simples y visibles (rotar, estirar, proyectar, iterar, actualizar pesos) con una transición animada por escena.
-3. **cierre integrador:** devolver la intuición al espacio original, conectar con el resto del temario y cerrar con 2–3 reglas prácticas o precauciones.
-
-reglas de redacción para audio y pantalla:
-- **tildes obligatorias en español (narración y pantalla):** escribir **siempre** tildes y eñes correctas tanto en `narration` (sin tildes `edge-tts` pronuncia mal palabras como *están*, *engañan* o *atípico*) como en los textos visibles en pantalla.
-- **voz natural en español para `edge-tts`:** escribir números decimales, signos y símbolos griegos tal como deben pronunciarse (*"cero coma noventa y cinco"*, *"sigma a la menos uno"*, *"dos coma cero tres"*, *"épsilon"*), evitando siglas crudas o fórmulas literales dentro del texto del tts.
-- **cero saturación visual:** el panel derecho muestra únicamente el título de la escena, 1–2 ecuaciones latex limpias y 3–5 líneas breves o indicadores numéricos en vivo; toda explicación extensa va en la voz narrada, nunca como párrafos densos en pantalla.
-- **sin emojis ni encabezados en mayúsculas** en nombres de archivo, títulos ni embeds, siguiendo `_agents/rules/obsidian-style.md`.
+*(If the environment also has `manim` Community Edition installed and working, `manim` may be used while preserving the same scene script, palette, audio quality, and mandatory visual QA.)*
 
 ---
 
-### paso 2: preparar el script en `scratch/` usando `video_engine.py`
-guardar el script específico del vídeo dentro del directorio temporal `scratch/` del agente (nunca dejar scripts sueltos, `.mp3`/`.wav` ni `__pycache__` dentro de la bóveda) e incluir **`sys.dont_write_bytecode = True`** antes de importar `video_engine` (ver referencia funcional completa en `_agents/skills/visual-explainer-video/examples/mahalanobis_example.py`).
+## mandatory execution workflow (5 steps)
 
-qué ofrece automáticamente `video_engine.py` (v2):
-- **lienzo izquierdo rgba (`804×608`) con supersampling 2x** (`1608×1216` -> `LANCZOS`) y clase **`PlotCanvas`**: coordenadas mundo→píxel (`to_px`), rejilla fija o linealmente deformable (`draw_grid`), ejes con marcas (`draw_axes`), puntos con brillo/halo (`draw_glow_point`), etiquetas con píldora oscura anti-solape (`draw_pill_label`) y pegado directo de sprites latex en el gráfico (`draw_latex`, pasando `tex` como 8.º parámetro opcional de `draw_plot_fn`).
-- **panel derecho estructurado (`PanelBuilder`)**: cabecera con separador (`heading`), cajas de ecuación (`latex_box`), bullets con *word-wrap* automático y aparición progresiva (`bullet` + `sub_progress`), tarjetas de alerta/intuición (`callout`), lecturas en vivo (`metric_box`) y **detección automática de *overflow*** si el contenido rebasa el borde inferior.
-- **caché por hash en `work_dir/cache/`:** reutiliza automáticamente clips `edge-tts` y sprites `pdflatex` (compilados con `\displaystyle` por defecto) entre iteraciones de qa si el texto o la fórmula no cambiaron.
-- **transiciones, audio y compresión óptima:** *crossfade* suave entre escenas (`0.30 s`), *fade-in* con micro-silencio inicial (`0.35 s`), normalización `loudnorm` (`-16 LUFS`), **capítulos mp4 por escena**, render multihilo con cromo precacheado y exportación compacta (`libx264 -crf 20 -tune animation`, `yuv420p`, `aac 112k`, `-movflags +faststart`).
+### step 1: design the visual script and spoken narration (5–8 scenes)
+Before writing code, plan a concise script (~90–180 seconds total; ideally 15–25 s per scene to keep a crisp pace) built from first principles:
+1. **open with a problem or paradox:** visually show why naive intuition or the classic method fails (e.g., Euclidean circles failing under correlated variables, local minima, *overfitting*, etc.).
+2. **step-by-step geometric mechanism:** break the formula down into simple, visible motions (rotate, stretch, project, iterate, update weights) with one clear animated transition per scene.
+3. **integrating close:** map the intuition back to the original space, connect it to the broader topic, and close with 2–3 practical rules or caveats.
 
----
-
-### paso 3: qa visual rápido antes del render completo (`qa_only=True`)
-**no renderizar el mp4 completo a ciegas.** ejecutar primero el script con **`qa_only=True`** (tarda ~3–5 segundos, sin codificar miles de frames):
-1. genera automáticamente 3 fotogramas clave por escena (`20%`, `58%`, `92%`) en `work_dir/qa_frames/` y una **hoja de contacto** `qa_contact_sheet.png`, además de imprimir cualquier aviso `[QA WARN]` de *overflow* de `PanelBuilder`.
-2. **inspección obligatoria con `read_file`:** abrir `qa_contact_sheet.png` y los fotogramas individuales críticos para comprobar:
-   - cero solapamiento entre etiquetas, ejes, curvas o ecuaciones latex (tanto al inicio como al cierre de cada escena).
-   - cero texto recortado ni *overflow* en el panel derecho.
-   - tildes correctas, ecuaciones legibles en `\displaystyle` y buen contraste sobre `#0b0e14` / `#111621`.
-3. si hay cualquier defecto visual, ajustar coordenadas o tamaños y repetir `qa_only=True` hasta que todos los fotogramas estén limpios.
+Writing rules for audio and screen:
+- **fact-check before scripting:** verify every equation, sign, geometric claim, and numerical example before writing narration or rendering frames so zero hallucinations enter the video.
+- **natural spoken phrasing for `edge-tts`:** spell out decimals, signs, and Greek symbols the way they should be spoken (*"zero point nine five"*, *"sigma inverse"*, *"two point zero three"*, *"epsilon"*), avoiding raw acronyms or literal code/LaTeX syntax inside `narration`.
+- **zero visual clutter:** the right panel shows only the scene heading, 1–2 crisp LaTeX equations, and 3–5 concise bullets or live metric readouts; all extended explanation goes in the spoken voiceover, never as dense on-screen paragraphs.
+- **clean style:** keep filenames, titles, and embeds lowercase with zero emojis.
 
 ---
 
-### paso 4: renderizado final y verificación técnica
-solo tras aprobar el qa visual:
-1. lanzar el render completo (`qa_only=False`; usar ejecución en segundo plano con `NotificationTimeoutSeconds` si supera ~90 s de vídeo). los sprites latex ya compilados en el paso 3 se reutilizan automáticamente desde la caché.
-2. **verificación de streams y capítulos:** comprobar con `ffmpeg -i <archivo.mp4>` que existen ambas pistas (`h264 yuv420p 1280x720 30fps` + `aac 48000 Hz stereo`), capítulos de escena embebidos, tamaño razonable y duración coherente.
+### step 2: build the script in `scratch/` using `video_engine.py`
+Save the video-specific script inside the agent's temporary `scratch/` directory (never leave stray scripts, `.mp3`/`.wav` files, or `__pycache__` inside the vault) and include **`sys.dont_write_bytecode = True`** before importing `video_engine` (see the full working reference in `skills/visual-explainer-video/examples/mahalanobis_example.py`).
+
+What `video_engine.py` (v2) provides out of the box:
+- **2x-supersampled RGBA left canvas (`804×608` -> `1608×1216` `LANCZOS`) and `PlotCanvas`:** world→pixel coordinates (`to_px`), fixed or linearly deformable grids (`draw_grid`), ticked axes (`draw_axes`), glowing points (`draw_glow_point`), anti-overlap pill labels (`draw_pill_label`), and direct in-plot LaTeX sprite placement (`draw_latex`, passing `tex` as the optional 8th parameter of `draw_plot_fn`).
+- **structured right panel (`PanelBuilder`):** heading with divider (`heading`), equation cards (`latex_box`), auto-wrapped progressive bullets (`bullet` + `sub_progress`), intuition/warning callouts (`callout`), live metric readouts (`metric_box`), and **automatic overflow detection** if content exceeds the bottom edge.
+- **hash-based cache in `work_dir/cache/`:** automatically reuses `edge-tts` audio clips and `pdflatex` sprites (compiled in `\displaystyle` by default) across QA iterations whenever the text or formula has not changed.
+- **transitions, audio, and compact encoding:** smooth scene *crossfades* (`0.30 s`), intro fade-in with lead-in silence (`0.35 s`), EBU R128 `loudnorm` normalization (`-16 LUFS`), **per-scene MP4 chapters**, multithreaded rendering with precached chrome, and compact export (`libx264 -crf 20 -tune animation`, `yuv420p`, `aac 112k`, `-movflags +faststart`).
 
 ---
 
-### paso 5: guardado e integración en la bóveda
-- **ruta oficial:** guardar el archivo final en:
-  `extras/_archieves/videos/YYYY-MM-DD - <tema en minúsculas>.mp4`
-- **embebido en obsidian:**
-  - si el vídeo acompaña a una sesión activa en `time/learning_sessions/`, embeberlo en el subapartado exacto donde se explica el concepto mediante sintaxis nativa:
-    `![[YYYY-MM-DD - <tema en minúsculas>.mp4]]`
-  - si el usuario solicita embeberlo en una nota de `knowledge_base/concepts/`, hacerlo únicamente tras su confirmación explícita según `_agents/rules/agent-guardrails.md`.
-- **validación final:** verificar que la nota editada mantiene todos los encabezados en minúsculas, cero emojis y que no queda ningún archivo temporal ni `__pycache__` dentro de la bóveda.
+### step 3: fast visual QA before full render (`qa_only=True`)
+**never render the full MP4 blind.** Always run the script with **`qa_only=True`** first (takes ~3–5 seconds without encoding thousands of frames):
+1. automatically generates 3 keyframes per scene (`20%`, `58%`, `92%`) in `work_dir/qa_frames/` and a **contact sheet** `qa_contact_sheet.png`, printing any `[QA WARN]` overflow warnings from `PanelBuilder`.
+2. **mandatory inspection with `read_file`:** open `qa_contact_sheet.png` and any critical individual frames to verify:
+   - zero overlaps between labels, axes, curves, or LaTeX equations (both at the start and end of every scene).
+   - zero clipped text or overflow in the right panel.
+   - accurate spelling, crisp `\displaystyle` equations, and strong contrast over `#0b0e14` / `#111621`.
+3. if any visual defect is present, adjust coordinates or sizing and re-run `qa_only=True` until every frame is clean.
 
 ---
 
-## dependencias locales esperadas
-- python 3 con `edge-tts`, `imageio-ffmpeg`, `pillow` y `pypdfium2`.
-- `pdflatex` (`tinytex` en `~/.local/bin/pdflatex` o en `PATH`).
-- fuentes ttf (`Segoe UI` / `Consolas` en `/mnt/c/Windows/Fonts/` con fallback automático a `DejaVu Sans` / `DejaVu Sans Mono` en `/usr/share/fonts/`).
+### step 4: final render and technical verification
+Only after visual QA passes:
+1. run the full render (`qa_only=False`; run asynchronously with `NotificationTimeoutSeconds` if the video exceeds ~90 s). LaTeX sprites compiled in step 3 are automatically reused from cache.
+2. **stream and chapter verification:** run `ffmpeg -i <file.mp4>` to verify both streams exist (`h264 yuv420p 1280x720 30fps` + `aac 48000 Hz stereo`), scene chapters are embedded, file size is reasonable, and duration matches expectations.
+
+---
+
+### step 5: save and integrate into the Obsidian vault
+- **official path:** save the final file at:
+  `extras/_archieves/videos/YYYY-MM-DD - <lowercase topic>.mp4`
+- **embedding in Obsidian:**
+  - if the video accompanies an active session in `time/learning_sessions/`, embed it in the exact subsection where the concept is explained using native syntax:
+    `![[YYYY-MM-DD - <lowercase topic>.mp4]]`
+  - if the user asks to embed it in a note under `knowledge_base/concepts/`, do so only after explicit confirmation.
+- **final check:** confirm the edited note keeps lowercase headings, zero emojis, and no leftover temporary files or `__pycache__` inside the vault.
+
+---
+
+## expected local dependencies
+- Python 3.10+ with `edge-tts`, `imageio-ffmpeg`, `pillow`, and `pypdfium2`.
+- `pdflatex` (`tinytex` in `~/.local/bin/pdflatex` or in `PATH`).
+- TTF fonts (`Segoe UI` / `Consolas` on Windows/WSL with automatic fallback to `DejaVu Sans` / `DejaVu Sans Mono` in `/usr/share/fonts/`).
