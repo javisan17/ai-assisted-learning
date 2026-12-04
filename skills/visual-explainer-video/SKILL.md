@@ -69,12 +69,11 @@ Only after visual QA passes:
 ---
 
 ### step 5: save and integrate into the Obsidian vault
-- **official path:** save the final file at:
-  `extras/_archieves/videos/YYYY-MM-DD - <lowercase topic>.mp4`
+- **output path:** save the final file in the vault's videos/attachments folder (e.g., `attachments/videos/YYYY-MM-DD - <lowercase topic>.mp4`, or the user's preferred folder).
 - **embedding in Obsidian:**
-  - if the video accompanies an active session in `time/learning_sessions/`, embed it in the exact subsection where the concept is explained using native syntax:
+  - if the video accompanies an active learning session note, embed it in the exact subsection where the concept is explained using native syntax:
     `![[YYYY-MM-DD - <lowercase topic>.mp4]]`
-  - if the user asks to embed it in a note under `knowledge_base/concepts/`, do so only after explicit confirmation.
+  - if embedding in any other existing note in the vault, do so only after explicit user confirmation.
 - **final check:** confirm the edited note keeps lowercase headings, zero emojis, and no leftover temporary files or `__pycache__` inside the vault.
 
 ---

@@ -1,6 +1,6 @@
 # visual guide and schema for Obsidian Excalidraw diagrams
 
-The `obsidian-excalidraw-plugin` stores drawings in `extras/_archieves/excalidraw/` with the `.excalidraw.md` extension.
+The `obsidian-excalidraw-plugin` stores drawings in your vault's configured Excalidraw folder (e.g., `attachments/excalidraw/` or `Excalidraw/`) with the `.excalidraw.md` extension.
 
 **golden rule (no "plain text inside boxes"):** if a diagram can be replaced by a Markdown bullet list without losing comprehension, it is poorly designed. Excalidraw drawings exist to reveal **spatial, causal, comparative, or geometric relationships** that prose cannot show at a glance. Full explanations always live in the session Markdown; Excalidraw is the visual whiteboard.
 
@@ -8,7 +8,7 @@ The `obsidian-excalidraw-plugin` stores drawings in `extras/_archieves/excalidra
 
 ## 1. three drawing types and where they belong
 
-Each drawing is saved as an **individual `.excalidraw.md` file** in `extras/_archieves/excalidraw/` and embedded with `![[<name>.excalidraw|100%]]`:
+Each drawing is saved as an **individual `.excalidraw.md` file** in the vault's Excalidraw folder and embedded with `![[<name>.excalidraw|100%]]`:
 
 1. **block roadmap / study map** *(mandatory on Day 1; linked on Day 2+)*
    - **file:** `excalidraw - YYYY-MM-DD - <topic> - map.excalidraw.md`
@@ -90,7 +90,7 @@ c.arrow(a, b, label="change the metric", color="ink")
 print("warnings:", c.validate())
 c.render_preview("/path/to/scratch/qa_preview.png")
 # after approving visual QA with read_file:
-c.save("/path/to/your-vault/extras/_archieves/excalidraw/excalidraw - YYYY-MM-DD - example.excalidraw.md")
+c.save("/path/to/your-vault/attachments/excalidraw/excalidraw - YYYY-MM-DD - example.excalidraw.md")
 ```
 
 ---
@@ -103,7 +103,7 @@ Before saving or delivering any `.excalidraw.md` file to the user, **always** ru
    - zero arrows crossing over zone labels or titles.
    - zero clipped text or labels squeezed against borders.
    - clean visual balance and immediate 3-second readability.
-3. **iterate if needed and save:** if any visual defect appears, adjust coordinates/spacing, re-render, and re-inspect; only once the PNG is clean, save the final `.excalidraw.md` in `extras/_archieves/excalidraw/` and embed it in the session note.
+3. **iterate if needed and save:** if any visual defect appears, adjust coordinates/spacing, re-render, and re-inspect; only once the PNG is clean, save the final `.excalidraw.md` in the vault's Excalidraw folder and embed it in the session note.
 
 ---
 
